@@ -1,10 +1,11 @@
 "use strict";
 class sortAlgorithms {
-    constructor(time) {
-        this.list = document.querySelectorAll(".cell");
+    constructor(time, arrayContainer = ".array", metricsContainer = null) {
+        this.list = document.querySelectorAll(arrayContainer + " .cell");
         this.size = this.list.length;
         this.time = time;
-        this.help = new Helper(this.time, this.list);
+        this.help = new Helper(this.time, this.list, metricsContainer);
+        this.metricsContainer = metricsContainer;
     }
 
     // BUBBLE SORT
@@ -91,6 +92,12 @@ class sortAlgorithms {
         while(frontcounter <= mid && midcounter <= end) {
             let fvalue = Number(this.list[frontcounter].getAttribute("value"));
             let svalue = Number(this.list[midcounter].getAttribute("value"));
+            
+            // Track comparison for merge sort
+            if (window.updateMetrics) {
+                window.updateMetrics.incrementComparisons();
+            }
+            
             if(fvalue >= svalue) {
                 newList.push(svalue);
                 ++midcounter;
@@ -147,6 +154,12 @@ class sortAlgorithms {
         for(let c = start ; c < end ; ++c) {
             let currValue = Number(this.list[c].getAttribute("value"));
             await this.help.mark(c);
+            
+            // Track comparison for quick sort
+            if (window.updateMetrics) {
+                window.updateMetrics.incrementComparisons();
+            }
+            
             if(currValue < pivot) {
                 prev_index += 1;
                 await this.help.mark(prev_index);

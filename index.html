@@ -59,12 +59,168 @@
         </select>
       </span>
       <a class="start">Sort</a>
+      <button class="theme-toggle" id="theme-toggle">
+        <i class="fa fa-moon-o" id="theme-icon"></i>
+      </button>
+      <button class="sound-toggle" id="sound-toggle">
+        <i class="fa fa-volume-up" id="sound-icon"></i>
+      </button>
+      <button class="compare-toggle" id="compare-toggle">
+        <i class="fa fa-balance-scale"></i>
+      </button>
       <a class="icon"><i class="fa fa-bars"></i></a>
     </div>
   </div>
-  <div class="center">
-    <div class="array"></div>
+  
+  <div class="main-content">
+    <!-- Custom Data Input Section -->
+    <div class="custom-data-section" id="custom-data-section">
+      <h3>Custom Data Input</h3>
+      <div class="input-group">
+        <input type="text" id="custom-data" placeholder="Enter numbers separated by commas (e.g., 64,34,25,12,22,11,90)" />
+        <button id="load-custom-data">Load Data</button>
+      </div>
+      <div class="preset-buttons">
+        <button class="preset-btn" data-preset="nearly-sorted">Nearly Sorted</button>
+        <button class="preset-btn" data-preset="reverse-sorted">Reverse Sorted</button>
+        <button class="preset-btn" data-preset="duplicates">With Duplicates</button>
+        <button class="preset-btn" data-preset="small-range">Small Range</button>
+      </div>
+    </div>
+
+    <!-- Algorithm Comparison Mode -->
+    <div class="comparison-mode" id="comparison-mode" style="display: none;">
+      <h3>Algorithm Comparison</h3>
+      <div class="comparison-grid">
+        <div class="comparison-column">
+          <h4>Algorithm 1</h4>
+          <select class="compare-algo-1">
+            <option value="1">Bubble Sort</option>
+            <option value="2">Selection Sort</option>
+            <option value="3">Insertion Sort</option>
+            <option value="4">Merge Sort</option>
+            <option value="5">Quick Sort</option>
+          </select>
+          <div class="comparison-array" id="array-1"></div>
+          <div class="comparison-metrics" id="metrics-1">
+            <span>Comparisons: 0</span>
+            <span>Swaps: 0</span>
+            <span>Time: 0ms</span>
+          </div>
+        </div>
+        <div class="comparison-column">
+          <h4>Algorithm 2</h4>
+          <select class="compare-algo-2">
+            <option value="2">Selection Sort</option>
+            <option value="1">Bubble Sort</option>
+            <option value="3">Insertion Sort</option>
+            <option value="4">Merge Sort</option>
+            <option value="5">Quick Sort</option>
+          </select>
+          <div class="comparison-array" id="array-2"></div>
+          <div class="comparison-metrics" id="metrics-2">
+            <span>Comparisons: 0</span>
+            <span>Swaps: 0</span>
+            <span>Time: 0ms</span>
+          </div>
+        </div>
+      </div>
+      <button id="start-comparison">Start Comparison</button>
+    </div>
+
+    <!-- Single Algorithm Mode -->
+    <div class="single-mode" id="single-mode">
+      <div class="center">
+        <div class="array"></div>
+      </div>
+    </div>
+    
+    <div class="info-panel">
+      <div class="time-complexity">
+        <h3>Time Complexity</h3>
+        <div class="complexity-info">
+          <div class="complexity-item">
+            <span class="algo-name">Bubble Sort:</span>
+            <span class="complexity">O(n²)</span>
+          </div>
+          <div class="complexity-item">
+            <span class="algo-name">Selection Sort:</span>
+            <span class="complexity">O(n²)</span>
+          </div>
+          <div class="complexity-item">
+            <span class="algo-name">Insertion Sort:</span>
+            <span class="complexity">O(n²)</span>
+          </div>
+          <div class="complexity-item">
+            <span class="algo-name">Merge Sort:</span>
+            <span class="complexity">O(n log n)</span>
+          </div>
+          <div class="complexity-item">
+            <span class="algo-name">Quick Sort:</span>
+            <span class="complexity">O(n log n)</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="real-world-applications">
+        <h3>Real-World Applications</h3>
+        <div class="applications-list">
+          <div class="app-item">
+            <h4><i class="fa fa-shopping-cart"></i> E-commerce</h4>
+            <p>Sorting products by price, rating, or popularity</p>
+          </div>
+          <div class="app-item">
+            <h4><i class="fa fa-database"></i> Database Management</h4>
+            <p>Indexing and query optimization</p>
+          </div>
+          <div class="app-item">
+            <h4><i class="fa fa-line-chart"></i> Financial Systems</h4>
+            <p>Processing transactions in chronological order</p>
+          </div>
+          <div class="app-item">
+            <h4><i class="fa fa-search"></i> Search Engines</h4>
+            <p>Ranking search results by relevance</p>
+          </div>
+          <div class="app-item">
+            <h4><i class="fa fa-gamepad"></i> Gaming</h4>
+            <p>Leaderboards and score rankings</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="performance-metrics">
+        <h3>Performance Metrics</h3>
+        <div class="metrics">
+          <div class="metric-item">
+            <span class="metric-label">Comparisons:</span>
+            <span class="metric-value" id="comparison-count">0</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">Swaps:</span>
+            <span class="metric-value" id="swap-count">0</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">Time:</span>
+            <span class="metric-value" id="execution-time">0ms</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Educational Tooltips -->
+    <div class="educational-tooltips">
+      <div class="tooltip-item" data-tooltip="Bubble Sort works by repeatedly stepping through the list, comparing adjacent elements and swapping them if they are in the wrong order.">
+        <i class="fa fa-info-circle"></i> How does Bubble Sort work?
+      </div>
+      <div class="tooltip-item" data-tooltip="Quick Sort uses a divide-and-conquer strategy, selecting a 'pivot' element and partitioning the array around it.">
+        <i class="fa fa-info-circle"></i> How does Quick Sort work?
+      </div>
+      <div class="tooltip-item" data-tooltip="Time complexity measures how the algorithm's performance scales with input size. O(n²) means performance degrades quadratically.">
+        <i class="fa fa-info-circle"></i> What is Time Complexity?
+      </div>
+    </div>
   </div>
+  
   <footer class="footer">
     <p>Created with <i class="fa fa-heart"></i> by Abhinav Tripathi</p>
     <p>
